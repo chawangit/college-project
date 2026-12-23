@@ -1,0 +1,108 @@
+{
+  "preprocessing": [
+    "Open the image and convert to grey scale (ultrasound is grey anyway)",
+    "Contrast boost with CLAHE (OpenCV, clip limit 2, 8 x 8 tiles)",
+    "Resize to 224 x 224 (OpenCV, area interpolation)",
+    "Copy the grey channel to 3 channels and scale with the ImageNet mean and std",
+    "Training only: the image features of the mirrored picture are also used (augmentation)",
+    "Clinical values: age / 45, weeks / 38, three vessels as 0 or 1, growth percentile / 99 (growth percentile limited to 0..100, one training value was 345)"
+  ],
+  "splits": {
+    "cross_val": {
+      "patients": 723,
+      "images": 2938,
+      "patients_chd": 44,
+      "patients_no_chd": 679,
+      "images_chd": 466,
+      "images_no_chd": 2472,
+      "images_per_view": {
+        "4C": 1591,
+        "3VT": 683,
+        "LVOT": 403,
+        "RVOT": 261
+      },
+      "image_width_range": [
+        245,
+        1604
+      ],
+      "image_height_range": [
+        351,
+        927
+      ],
+      "clinical": {
+        "maternal_age": {
+          "CHD_mean": 34.72727272727273,
+          "No_CHD_mean": 34.81590574374079,
+          "min": 20.0,
+          "max": 48.0
+        },
+        "gestational_age_wk": {
+          "CHD_mean": 22.295454545454547,
+          "No_CHD_mean": 21.617083946980856,
+          "min": 13.0,
+          "max": 33.0
+        },
+        "three_vessels": {
+          "CHD_mean": 0.9772727272727273,
+          "No_CHD_mean": 0.9955817378497791,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "growth_percentile": {
+          "CHD_mean": 62.09090909090909,
+          "No_CHD_mean": 50.379970544919,
+          "min": 1.0,
+          "max": 345.0
+        }
+      }
+    },
+    "test": {
+      "patients": 61,
+      "images": 341,
+      "patients_chd": 6,
+      "patients_no_chd": 55,
+      "images_chd": 87,
+      "images_no_chd": 254,
+      "images_per_view": {
+        "4C": 185,
+        "3VT": 64,
+        "LVOT": 51,
+        "RVOT": 41
+      },
+      "image_width_range": [
+        400,
+        1136
+      ],
+      "image_height_range": [
+        535,
+        787
+      ],
+      "clinical": {
+        "maternal_age": {
+          "CHD_mean": 33.333333333333336,
+          "No_CHD_mean": 35.30909090909091,
+          "min": 23.0,
+          "max": 49.0
+        },
+        "gestational_age_wk": {
+          "CHD_mean": 20.833333333333332,
+          "No_CHD_mean": 21.254545454545454,
+          "min": 14.0,
+          "max": 27.0
+        },
+        "three_vessels": {
+          "CHD_mean": 1.0,
+          "No_CHD_mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "growth_percentile": {
+          "CHD_mean": 64.83333333333333,
+          "No_CHD_mean": 53.03636363636364,
+          "min": 11.0,
+          "max": 97.0
+        }
+      }
+    }
+  }
+}

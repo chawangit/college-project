@@ -1,0 +1,14 @@
+dataset/
+checkpoints/
+logs/
+
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+
+heartbeat-dataset.tar
+heartbeat-checkpoints-heart-vit.tar.gz
+
+.streamlit/secrets.toml
